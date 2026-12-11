@@ -1,7 +1,7 @@
 package com.serilum.letsparkour;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.letsparkour.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.letsparkour.util.Reference;
 import net.neoforged.bus.api.IEventBus;

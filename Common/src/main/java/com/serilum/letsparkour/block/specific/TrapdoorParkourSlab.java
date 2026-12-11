@@ -66,7 +66,7 @@ public class TrapdoorParkourSlab extends ParkourSlab {
 	}
 
 	protected void onProjectileHit(@NotNull Level level, @NotNull BlockState state, BlockHitResult hit, @NotNull Projectile projectile) {
-		this.setTiltAndScheduleTick(state, level, hit.getBlockPos(), Tilt.FULL, SoundEvents.COPPER_HIT);
+		this.setTiltAndScheduleTick(state, level, hit.getBlockPos(), Tilt.FULL, SoundEvents.COPPER.hitSound().orElseThrow().value());
 	}
 
 	protected void entityInside(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Entity entity) {
@@ -83,10 +83,10 @@ public class TrapdoorParkourSlab extends ParkourSlab {
 		} else {
 			Tilt tilt = blockState.getValue(TILT);
 			if (tilt == Tilt.UNSTABLE) {
-				this.setTiltAndScheduleTick(blockState, serverLevel, blockPos, Tilt.PARTIAL, SoundEvents.COPPER_HIT);
+				this.setTiltAndScheduleTick(blockState, serverLevel, blockPos, Tilt.PARTIAL, SoundEvents.COPPER.hitSound().orElseThrow().value());
 			}
 			else if (tilt == Tilt.PARTIAL) {
-				this.setTiltAndScheduleTick(blockState, serverLevel, blockPos, Tilt.FULL, SoundEvents.COPPER_HIT);
+				this.setTiltAndScheduleTick(blockState, serverLevel, blockPos, Tilt.FULL, SoundEvents.COPPER.hitSound().orElseThrow().value());
 			}
 			else if (tilt == Tilt.FULL) {
 				resetTilt(blockState, serverLevel, blockPos);
@@ -128,7 +128,7 @@ public class TrapdoorParkourSlab extends ParkourSlab {
 	private static void resetTilt(BlockState blockState, Level level, BlockPos blockPos) {
 		setTilt(blockState, level, blockPos, Tilt.NONE);
 		if (blockState.getValue(TILT) != Tilt.NONE) {
-			playTiltSound(level, blockPos, SoundEvents.COPPER_HIT);
+			playTiltSound(level, blockPos, SoundEvents.COPPER.hitSound().orElseThrow().value());
 		}
 	}
 

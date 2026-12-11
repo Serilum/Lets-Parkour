@@ -1,7 +1,7 @@
 package com.serilum.letsparkour;
 
-import com.natamus.collective.functions.CreativeModeTabFunctions;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.CreativeModeTabFunctions;
+import com.serilum.collective.services.Services;
 import com.serilum.letsparkour.block.base.ParkourSlab;
 import com.serilum.letsparkour.block.specific.*;
 import com.serilum.letsparkour.config.ConfigHandler;
