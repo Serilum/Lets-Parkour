@@ -3,6 +3,6 @@ package com.serilum.letsparkour.util;
 public class Reference {
 	public static final String MOD_ID = "letsparkour";
 	public static final String NAME = "Let's Parkour";
-	public static final String VERSION = "2.3";
+	public static final String VERSION = "2.4";
 	public static final String ACCEPTED_VERSIONS = "[26.4.0]";
 }

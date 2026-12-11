@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "letsparkour",
-  "version": "2.3",
+  "version": "2.4",
 
   "name": "Let's Parkour",
   "description": "Adds various parkour related blocks to create an awesome track.",
@@ -26,7 +26,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.4",
     "java": ">=25",
-    "collective": ">=8.92"
+    "collective": ">=8.93"
   },
 
   "custom": {

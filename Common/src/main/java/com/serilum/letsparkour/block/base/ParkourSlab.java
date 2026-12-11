@@ -5,7 +5,6 @@ import com.serilum.letsparkour.data.ParkourBlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -17,7 +16,6 @@ import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -203,7 +201,7 @@ public void calculateBlockHeight(BlockState blockState, Level level, BlockPos bl
 
 	protected boolean isPathfindable(@NotNull BlockState blockState, @NotNull PathComputationType pathComputationType) {
 		if (Objects.requireNonNull(pathComputationType) == PathComputationType.WATER) {
-			return blockState.getFluidState().is(FluidTags.WATER);
+			return blockState.getFluidState().is(Fluids.WATER);
 		}
 		return false;
 	}
