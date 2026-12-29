@@ -7,7 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
@@ -87,10 +87,10 @@ public class ParkourSlab extends HorizontalDirectionalBlock implements SimpleWat
 		}
 	}
 
-	public void onRemove(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull BlockState blockState2, boolean bl) {
-		if (blockState2.isAir()) {
-			calculateBlockHeight(blockState, level, blockPos);
-		}
+	@Override
+	public void affectNeighborsAfterRemoval(@NotNull BlockState blockState, @NotNull ServerLevel serverLevel, @NotNull BlockPos blockPos, boolean bl) {
+		calculateBlockHeight(blockState, serverLevel, blockPos.below());
+		calculateBlockHeight(blockState, serverLevel, blockPos.above());
 	}
 
 public void calculateBlockHeight(BlockState blockState, Level level, BlockPos blockPos) {
@@ -197,8 +197,9 @@ public void calculateBlockHeight(BlockState blockState, Level level, BlockPos bl
 		return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.placeLiquid(levelAccessor, blockPos, blockState, fluidState);
 	}
 
-	public boolean canPlaceLiquid(@Nullable Player player, @NotNull BlockGetter blockGetter, @NotNull BlockPos blockPos, BlockState blockState, @NotNull Fluid fluid) {
-		return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(player, blockGetter, blockPos, blockState, fluid);
+	@Override
+	public boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, @NotNull BlockGetter blockGetter, @NotNull BlockPos blockPos, BlockState blockState, @NotNull Fluid fluid) {
+		return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(livingEntity, blockGetter, blockPos, blockState, fluid);
 	}
 
 	protected boolean isPathfindable(@NotNull BlockState blockState, @NotNull PathComputationType pathComputationType) {
