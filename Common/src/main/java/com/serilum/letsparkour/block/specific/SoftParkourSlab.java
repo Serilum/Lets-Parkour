@@ -13,8 +13,10 @@ public class SoftParkourSlab extends ParkourSlab {
 		super(properties);
 	}
 
-	public void fallOn(@NotNull Level level, @NotNull BlockState state, @NotNull BlockPos pos, @NotNull Entity entity, float fallDistance) {
+	@Override
+	public void fallOn(@NotNull Level level, @NotNull BlockState state, @NotNull BlockPos pos, @NotNull Entity entity, double fallDistance) {
 		if (!ConfigHandler.enableSoftParkourBlock) {
+			super.fallOn(level, state, pos, entity, fallDistance);
 			return;
 		}
 

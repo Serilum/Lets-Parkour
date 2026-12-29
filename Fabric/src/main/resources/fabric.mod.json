@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "letsparkour",
-  "version": "2.3",
+  "version": "2.5",
 
   "name": "Let's Parkour",
   "description": "Adds various parkour related blocks to create an awesome track.",
@@ -26,7 +26,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.1",
     "java": ">=25",
-    "collective": ">=8.67"
+    "collective": ">=9.9"
   },
 
   "custom": {
@@ -44,10 +44,10 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
+	  " losivart",
 	  " MWS",
 	  " Tyler Behl"
   ]

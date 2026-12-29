@@ -4,6 +4,7 @@ import com.serilum.letsparkour.block.base.ParkourSlab;
 import com.serilum.letsparkour.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,11 +27,13 @@ public class JellyParkourSlab extends ParkourSlab {
 		return 1.0F;
 	}
 
-	public boolean propagatesSkylightDown(@NotNull BlockState $$0, @NotNull BlockGetter $$1, @NotNull BlockPos $$2) {
+	@Override
+	public boolean propagatesSkylightDown(@NotNull BlockState $$0) {
 		return true;
 	}
 
-	protected void entityInside(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Entity entity) {
+	@Override
+	protected void entityInside(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull Entity entity, @NotNull InsideBlockEffectApplier insideBlockEffectApplier, boolean isPrecise) {
 		if (!ConfigHandler.enableJellyParkourBlock) {
 			return;
 		}
