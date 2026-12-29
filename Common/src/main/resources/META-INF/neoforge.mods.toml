@@ -6,7 +6,7 @@ iconFile="icon.png"
 
 [[mods]]
 modId="letsparkour"
-version="2.4"
+version="2.5"
 displayName="Let's Parkour"
 displayURL="https://serilum.com/mod/lets-parkour"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.letsparkour]]
     modId="collective"
     type="required"
-    versionRange="[9.2,)"
+    versionRange="[9.9,)"
     ordering="NONE"
     side="BOTH"
 
