@@ -17,8 +17,10 @@ public class JumpParkourSlab extends ParkourSlab {
 		return this.jumpFactor;
 	}
 
+	@Override
 	public void fallOn(@NotNull Level level, @NotNull BlockState state, @NotNull BlockPos pos, @NotNull Entity entity, float fallDistance) {
 		if (!ConfigHandler.enableJumpParkourBlock) {
+			super.fallOn(level, state, pos, entity, fallDistance);
 			return;
 		}
 

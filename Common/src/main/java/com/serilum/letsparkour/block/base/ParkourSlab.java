@@ -96,10 +96,14 @@ public class ParkourSlab extends HorizontalDirectionalBlock implements SimpleWat
 		}
 	}
 
+	@Override
 	public void onRemove(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, @NotNull BlockState blockState2, boolean bl) {
-		if (blockState2.isAir()) {
-			calculateBlockHeight(blockState, level, blockPos);
+		if (blockState2.is(this)) {
+			return;
 		}
+
+		calculateBlockHeight(blockState, level, blockPos.below());
+		calculateBlockHeight(blockState, level, blockPos.above());
 	}
 
 public void calculateBlockHeight(BlockState blockState, Level level, BlockPos blockPos) {
